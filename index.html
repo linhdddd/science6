@@ -29,14 +29,14 @@ if(!ids.length)return;state.run={ids,i:0,results:[],used:[]};resume()}
 function resume(){page='run';hint=false;refresh();window.scrollTo(0,0)}
 function current(){let r=state.run;return data[r.ids[r.i]-1]}
 function context(x,v){return v?x.context:x.type!==2?'':x.num<5?'Lamps 1 and 2 are in parallel. Switch K is on the main wire.':'A wooden block stands between a fixed lamp and a fixed screen.'}
-function show(){let r=state.run,x=current(),i=r.i,result=r.results[i],locked=!!result,t=x.type,a=vi?x.options:x.english,stage=r.obs===undefined?0:r.measure===undefined?1:2,q=vi?x.vi:x.en,correct=x.answer
+function show(){let r=state.run,x=current(),i=r.i,result=r.results[i],locked=!!result,t=x.type,V=vi||t===0,a=V?x.options:x.english,stage=r.obs===undefined?0:r.measure===undefined?1:2,q=V?x.vi:x.en,correct=x.answer
 if(t===4&&stage===1)q=vi?'So sánh độ dài thật của hai đoạn ngang.':'How do the actual lengths compare?'
 if(t===4&&stage===2){q=vi?'Hiện tượng này gọi là gì?':'What is this effect called?';correct=1;a=vi?['Phản xạ ánh sáng','Ảo ảnh quang học','Sự tạo bóng']:['Reflection','Optical illusion','Shadow formation']}
 if(t===4&&stage===1)a=vi?['A dài hơn','B dài hơn','Bằng nhau']:['A is longer','B is longer','Equal lengths']
 let lead=t===1?'Chạm hoặc kéo từ vào ô trống':t===3?'Chạm hoặc kéo nghĩa đúng vào ô':t===4?['1/3 · Cảm nhận, không tính điểm','2/3 · Đo trên đề hoặc so sánh hai đầu mút','3/3 · Gọi tên hiện tượng'][stage]:''
 app.innerHTML=`<article><div class="row"><small>${names[t]} · ${x.num}</small><b>${i+1} / ${r.ids.length}</b></div><progress value="${i+Number(locked)}" max="${r.ids.length}"></progress><div class="row"><button class="mini" onclick="say()">▷ Nghe tiếng Anh</button><button class="mini" onclick="hint=!hint;show()">${hint?'Ẩn gợi ý':'Gợi ý tiếng Việt'}</button></div><div id="msg" class="muted"></div>
 ${context(x,vi)?'<p>'+context(x,vi)+'</p>':''}<h2>${q}</h2>${x.pic?'<img alt="Hình minh họa '+names[t]+' '+x.num+'" src="'+images[x.pic]+'">':''}
-${hint?'<div class="tip">'+(t===4?'Chỉ xét hai đoạn ngang. Dùng hai mép thẳng để đối chiếu các đầu mút.':t===3?'Xét nghĩa của từ trong chủ đề ánh sáng.':(vi?(x.type===0? 'Thử loại những phương án trái với hiện tượng trong câu hỏi.':x.vi):x.context+' '+x.vi))+'</div>':''}
+${hint?'<div class="tip">'+(t===4?'Chỉ xét hai đoạn ngang. Dùng hai mép thẳng để đối chiếu các đầu mút.':t===3?'Xét nghĩa của từ trong chủ đề ánh sáng.':(V?(x.type===0? 'Thử loại những phương án trái với hiện tượng trong câu hỏi.':x.vi):x.context+' '+x.vi))+'</div>':''}
 ${lead?'<p class="muted">'+lead+'</p>':''}
 ${[1,3].includes(t)?'<div class="slot" ondragover="event.preventDefault()" ondrop="event.preventDefault();dropIt(event)">'+(locked?a[result.pick]:'Thả thẻ tại đây')+'</div>':''}
 <div class="${[1,3].includes(t)?'chips':'grid'}">${a.map((s,j)=>`<button class="choice ${locked?(j===correct?'yes':j===result.pick?'no':''):''}" ${locked?'disabled':''} draggable="${!locked}" ondragstart="event.dataTransfer.setData('text/plain','id'+${j})" onclick="choose(${j})">${[0,3].includes(t)&&s!==String.fromCharCode(65+j)?'<b>'+String.fromCharCode(65+j)+'</b>':''}${s}</button>`).join('')}</div>
